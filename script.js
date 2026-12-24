@@ -84,3 +84,35 @@ const toggle=document.querySelector(".menu-toggle");const nav=document.querySele
     observer.observe(element);
   });
 })();
+
+
+// PROTECTA — partage natif et copie du lien
+document.addEventListener("click", async (event) => {
+  const nativeButton = event.target.closest(".share-native");
+  const copyButton = event.target.closest(".share-copy");
+  const button = nativeButton || copyButton;
+  if (!button) return;
+
+  const url = button.dataset.shareUrl;
+  const title = button.dataset.shareTitle || "PROTECTA";
+  const text = button.dataset.shareText || "Découvrez ce service PROTECTA.";
+  if (!url) return;
+
+  if (nativeButton && navigator.share) {
+    try {
+      await navigator.share({ title, text, url });
+    } catch (error) {
+      if (error.name !== "AbortError") console.error("Partage impossible :", error);
+    }
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(url);
+    const oldText = button.textContent;
+    button.textContent = "Lien copié ✓";
+    window.setTimeout(() => { button.textContent = oldText; }, 1800);
+  } catch {
+    window.prompt("Copiez ce lien :", url);
+  }
+});
