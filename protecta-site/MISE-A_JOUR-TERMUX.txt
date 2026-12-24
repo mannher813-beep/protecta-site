@@ -1,0 +1,23 @@
+PROTECTA — INSTALLER CETTE MISE À JOUR DEPUIS TERMUX
+
+1) Décompresse le ZIP dans un nouveau dossier, par exemple ~/protecta-site-maj.
+2) Entre dans ce dossier :
+   cd ~/protecta-site-maj
+3) Si ton dépôt GitHub existe déjà, configure le dépôt local et pousse la mise à jour :
+
+   git init -b main
+   git config user.name "PROTECTA"
+   git config user.email "mannher813@gmail.com"
+   git add .
+   git commit -m "PROTECTA - partage social et aperçus individuels"
+   git remote add origin https://github.com/mannher813-beep/protecta-site.git
+   git push -u origin main
+
+IMPORTANT :
+- Si Git indique que origin existe déjà : git remote set-url origin https://github.com/mannher813-beep/protecta-site.git
+- Si le dépôt distant contient déjà des commits que ce dossier n'a pas, commence par :
+  git pull --rebase origin main
+  puis relance git push.
+- Ne partage pas de mot de passe ni de token GitHub.
+- Vérifie ensuite l'onglet Actions : le déploiement doit être vert.
+- URL du site : https://mannher813-beep.github.io/protecta-site/
